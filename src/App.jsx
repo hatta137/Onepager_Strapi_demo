@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { fetchHomepage } from './api/strapi'
 import About from './components/About'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
@@ -16,6 +17,8 @@ function App() {
     return storedTheme ? storedTheme === 'dark' : prefersDark
   })
 
+  const [homepage, setHomepage] = useState(null)
+
   useEffect(() => {
     const root = document.documentElement
     if (isDarkMode) {
@@ -27,6 +30,14 @@ function App() {
     localStorage.setItem('theme', 'light')
   }, [isDarkMode])
 
+  useEffect(() => {
+    fetchHomepage()
+      .then(setHomepage)
+      .catch((err) => {
+        console.error('Fehler beim Laden von Strapi Homepage:', err)
+      })
+  }, [])
+
   function handleToggleTheme() {
     setIsDarkMode((previous) => !previous)
   }
@@ -35,12 +46,12 @@ function App() {
     <div className="min-h-screen bg-surface-100 dark:bg-surface-900">
       <Navbar isDarkMode={isDarkMode} onToggleTheme={handleToggleTheme} />
       <main>
-        <Hero />
-        <About />
-        <Testimonial />
-        <Contact />
+        <Hero homepage={homepage} />
+        <About homepage={homepage} />
+        <Testimonial homepage={homepage} />
+        <Contact homepage={homepage} />
       </main>
-      <Footer />
+      <Footer homepage={homepage} />
     </div>
   )
 }

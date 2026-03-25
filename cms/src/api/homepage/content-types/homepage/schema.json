@@ -1,0 +1,64 @@
+{
+  "kind": "singleType",
+  "collectionName": "homepages",
+  "info": {
+    "singularName": "homepage",
+    "pluralName": "homepages",
+    "displayName": "Homepage",
+    "description": "Content for the one-pager homepage"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "heroBadgeText": {
+      "type": "string"
+    },
+    "heroTitle": {
+      "type": "string"
+    },
+    "heroSubtitle": {
+      "type": "text"
+    },
+    "heroCtaPrimaryText": {
+      "type": "string"
+    },
+    "heroCtaSecondaryText": {
+      "type": "string"
+    },
+    "heroImage": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+    "testimonialQuote": {
+      "type": "text"
+    },
+    "testimonialAuthor": {
+      "type": "string"
+    },
+    "contactTitle": {
+      "type": "string"
+    },
+    "contactDescription": {
+      "type": "text"
+    },
+    "contactPlaceholderName": {
+      "type": "string"
+    },
+    "contactPlaceholderEmail": {
+      "type": "string"
+    },
+    "contactPlaceholderMessage": {
+      "type": "string"
+    },
+    "contactButtonText": {
+      "type": "string"
+    },
+    "footerCopyrightText": {
+      "type": "string"
+    }
+  }
+}

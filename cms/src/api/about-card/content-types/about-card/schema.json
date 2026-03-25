@@ -1,0 +1,24 @@
+{
+  "kind": "collectionType",
+  "collectionName": "about_cards",
+  "info": {
+    "singularName": "about-card",
+    "pluralName": "about-cards",
+    "displayName": "About Card",
+    "description": "A single about card with title and text"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "text": {
+      "type": "text",
+      "required": true
+    }
+  }
+}
