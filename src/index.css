@@ -1,0 +1,20 @@
+@import 'tailwindcss';
+@config '../tailwind.config.js';
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-surface-100 text-surface-700 antialiased dark:bg-surface-900 dark:text-surface-200;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible {
+    @apply outline-none ring-2 ring-surface-600 ring-offset-2 ring-offset-surface-50 dark:ring-surface-200 dark:ring-offset-surface-900;
+  }
+}
