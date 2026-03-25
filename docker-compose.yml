@@ -1,41 +1,24 @@
 services:
-  postgres:
-    image: postgres:17-alpine
-    container_name: onepager_postgres
-    restart: unless-stopped
-    environment:
-      POSTGRES_USER: ${DATABASE_USERNAME}
-      POSTGRES_PASSWORD: ${DATABASE_PASSWORD}
-      POSTGRES_DB: ${DATABASE_NAME}
-    volumes:
-      - postgres-data:/var/lib/postgresql/data
-    ports:
-      - "5432:5432"
-
   strapi:
     build:
       context: ./cms
       dockerfile: Dockerfile
     container_name: onepager_strapi
     restart: unless-stopped
-    env_file:
-      - ./.env
-    environment:
-      NODE_ENV: development
-      HOST: 0.0.0.0
-      PORT: 1337
-      DATABASE_HOST: postgres
-      DATABASE_PORT: 5432
     ports:
       - "1337:1337"
+    env_file:
+      - .env
     volumes:
-      - ./cms/config:/opt/app/config
-      - ./cms/src:/opt/app/src
       - ./cms/database:/opt/app/database
-      - ./cms/public:/opt/app/public
-    depends_on:
-      - postgres
-
-volumes:
-  postgres-data:
-
+      - ./cms/public/uploads:/opt/app/public/uploads
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 1337
+      APP_KEYS: ${APP_KEYS:-randomKey1,randomKey2}
+      API_TOKEN_SALT: ${API_TOKEN_SALT:-randomTokenSalt}
+      ADMIN_JWT_SECRET: ${ADMIN_JWT_SECRET:-randomAdminSecret}
+      TRANSFER_TOKEN_SALT: ${TRANSFER_TOKEN_SALT:-randomTransferSalt}
+      JWT_SECRET: ${JWT_SECRET:-randomJwtSecret}
+      DATABASE_FILENAME: database/data.db

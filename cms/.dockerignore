@@ -1,0 +1,13 @@
+node_modules
+.cache
+.strapi
+dist
+build
+.env
+.git
+.gitignore
+.tmp
+database/*.db*
+.strapi-updater.json
+coverage
+*.log

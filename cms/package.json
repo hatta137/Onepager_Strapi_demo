@@ -14,7 +14,6 @@
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
-    "@esbuild/darwin-arm64": "^0.27.4",
     "@strapi/plugin-users-permissions": "^5.40.0",
     "@strapi/strapi": "^5.40.0",
     "better-sqlite3": "^12.8.0",
